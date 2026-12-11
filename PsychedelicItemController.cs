@@ -26,7 +26,14 @@ namespace TLDPsychedelics
         private static float _nextVocalReactionTimer = 8f;
         private static int _vocalToggle;
 
-        public static PsychedelicInteractable SpawnWorldItem(PsychedelicItemDef def, Vector3 pos, Quaternion rot, uint rngSeed, int forcedVariant = -1)
+        public static PsychedelicInteractable SpawnWorldItem(
+            PsychedelicItemDef def,
+            Vector3 pos,
+            Quaternion rot,
+            uint rngSeed,
+            int forcedVariant = -1,
+            bool freezeKinematic = false,
+            bool registerToSave = true)
         {
             var go = PsychedelicNativePrefabs.SpawnNativeItem(def, pos, rot);
             if (go == null) return null;
@@ -49,6 +56,20 @@ namespace TLDPsychedelics
 
             item.EnsureInitialized();
             item.RefreshDynamicVisuals();
+
+            if (freezeKinematic)
+            {
+                var rb = go.GetComponent<Rigidbody>();
+                if (rb != null) rb.isKinematic = true;
+            }
+
+            if (registerToSave)
+            {
+                var ts = go.GetComponent<tosaveitemscript>();
+                if (ts != null && !ts.started)
+                    ts.FStart();
+            }
+
             PsychedelicMpBridge.SaveItemState(item);
             return item;
         }

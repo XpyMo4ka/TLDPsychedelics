@@ -459,9 +459,29 @@ namespace TLDPsychedelics.Tests
             }
 
             float rate = poisWithLoot / 4000f;
-            Assert(rate > 0.14f && rate < 0.23f, $"POI stash rate is genuinely rare (~18%, measured {rate * 100f:0.1}%)");
+            Assert(rate > 0.18f && rate < 0.26f, $"POI stash rate is balanced & rare (~22%, measured {rate * 100f:0.1}%)");
             Assert(counts[0] > counts[8] && counts[7] > counts[10] && counts[10] > 0 && counts[11] > 0,
                 $"12-item rarity pyramid preserved (Bud:{counts[0]}, Shrooms:{counts[7]}, Coke:{counts[8]}, Meth:{counts[10]}, N2O:{counts[11]})");
+
+            int crateHits1x = 0, crateHits3x = 0;
+            int[] kitCounts = new int[4];
+            int singleModeCount = 0;
+            for (int i = 0; i < 4000; i++)
+            {
+                float r = (i + 0.5f) / 4000f;
+                if (PharmacologyState.ShouldSpawnPsychedelicCrate(r, 1.0f)) crateHits1x++;
+                if (PharmacologyState.ShouldSpawnPsychedelicCrate(r, 3.0f)) crateHits3x++;
+
+                int mode = PharmacologyState.PickKitOrSingleMode(PharmacologyState.MixHash((uint)i, 0xCAFEu), 0.50f);
+                if (mode < 0) singleModeCount++;
+                else kitCounts[mode]++;
+            }
+            float crateRate1x = crateHits1x / 4000f;
+            float crateRate3x = crateHits3x / 4000f;
+            Assert(crateRate1x > 0.05f && crateRate1x < 0.08f && crateRate3x > 0.17f && crateRate3x < 0.22f,
+                $"Crate/box psychedelic chance calibrated (1x={crateRate1x * 100f:0.1}%, 3x={crateRate3x * 100f:0.1}%)");
+            Assert(singleModeCount > 1500 && kitCounts.All(c => c > 350),
+                $"Kit vs multi-qty crate split covers all 4 kits (single={singleModeCount}, kits={string.Join("/", kitCounts)})");
         }
 
         private static string FindGameDir()
@@ -498,6 +518,8 @@ namespace TLDPsychedelics.Tests
             CheckMethod(mod, "fpscontroller", "SetAllCamFov", 0);
             CheckMethod(mod, "fpscontroller", "Drop", 1);
             CheckMethod(mod, "poiScript", "ItemSpawn", 0);
+            CheckMethod(mod, "spawnInBoxScript", "Spawn", 0);
+            CheckMethod(mod, "tosaveitemscript", "FStart", 0);
             CheckMethod(mod, "napszakvaltakozas", "FixedUpdate", 0);
             CheckMethod(mod, "mainscript", "SetCursorVisible", 1);
             var setCursor = mod.GetType("mainscript")?.Methods.FirstOrDefault(m => m.Name == "SetCursorVisible" && m.Parameters.Count == 1);

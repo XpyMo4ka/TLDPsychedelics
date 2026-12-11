@@ -822,11 +822,36 @@ namespace TLDPsychedelics
             if (rarityMult <= 0.01f) return 0;
             uint r = MixHash(poiSeed, 0x1337u) % 10000u;
             float roll = r / 10000f;
-            float baseChance = Clamp(0.18f * rarityMult, 0f, 0.78f);
+            float baseChance = Clamp(0.22f * rarityMult, 0f, 0.78f);
             if (roll >= baseChance) return 0;
 
-            float doubleChance = baseChance * 0.18f;
+            float tripleChance = baseChance * 0.12f;
+            float doubleChance = baseChance * 0.36f;
+            if (roll < tripleChance) return 3;
             return roll < doubleChance ? 2 : 1;
+        }
+
+        /// Small chance for a vanilla crate/box (spawnInBoxScript) to contain psychedelics or a themed kit.
+        /// At 1.0x rarity: ~6.5% of crates/boxes; scales up to 24% at 3.0x.
+        public static bool ShouldSpawnPsychedelicCrate(float roll01, float rarityMult)
+        {
+            if (rarityMult <= 0.01f) return false;
+            float chance = Clamp(0.065f * rarityMult, 0f, 0.24f);
+            return roll01 >= 0f && roll01 < chance;
+        }
+
+        /// Returns 0..3 for a themed kit ("набор") or -1 for a single-type multi-quantity stash.
+        public static int PickKitOrSingleMode(uint hash, float kitChance = 0.45f)
+        {
+            float roll = (MixHash(hash, 0x77A1u) % 10000u) / 10000f;
+            if (roll >= Clamp(kitChance, 0f, 1f)) return -1;
+            return (int)(MixHash(hash, 0x99B3u) % 4u);
+        }
+
+        public static int DetermineRange(uint hash, int minInclusive, int maxInclusive)
+        {
+            if (maxInclusive <= minInclusive) return minInclusive;
+            return minInclusive + (int)(hash % (uint)(maxInclusive - minInclusive + 1));
         }
 
         public static int PickWeightedIndex(uint hash, int[] weights)

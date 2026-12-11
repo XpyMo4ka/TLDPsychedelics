@@ -104,7 +104,7 @@ namespace TLDPsychedelics
             GUILayout.EndHorizontal();
 
             GUILayout.Space(4f);
-            Plugin.LootEnabled.Value = GUILayout.Toggle(Plugin.LootEnabled.Value, $" Spawn rare stashes in buildings ({Plugin.LootRarityMult.Value:0.00}x ~ {Mathf.Clamp(18f * Plugin.LootRarityMult.Value, 0f, 78f):0}%)");
+            Plugin.LootEnabled.Value = GUILayout.Toggle(Plugin.LootEnabled.Value, $" Spawn stashes in buildings ({Mathf.Clamp(22f * Plugin.LootRarityMult.Value, 0f, 78f):0}%) & crates ({Mathf.Clamp(6.5f * Plugin.LootRarityMult.Value, 0f, 24f):0.0}%) [{Plugin.LootRarityMult.Value:0.00}x]");
             Plugin.LootRarityMult.Value = GUILayout.HorizontalSlider(Plugin.LootRarityMult.Value, 0.2f, 3.0f);
 
             GUILayout.Space(6f);

@@ -55,6 +55,7 @@ namespace TLDPsychedelics
             PatchSafe(typeof(PsychedelicNativePrefabs.ItemDatabaseRegisterPatch), "ItemDatabaseRegisterPatch");
             PatchSafe(typeof(PsychedelicItemController.NativeUseHeldItemPatch), "NativeUseHeldItemPatch");
             PatchSafe(typeof(PsychedelicLootSpawner.PoiLootSpawnPatch), "PoiLootSpawnPatch");
+            PatchSafe(typeof(PsychedelicLootSpawner.BoxLootSpawnPatch), "BoxLootSpawnPatch");
             PatchSafe(typeof(PsychedelicVisuals.FovBreathingPatch), "FovBreathingPatch");
             PatchSafe(typeof(PsychedelicVisuals.SkyVibrancyPatch), "SkyVibrancyPatch");
             PatchSafe(typeof(PsychedelicUI.CursorUnlockPatch), "CursorUnlockPatch");
