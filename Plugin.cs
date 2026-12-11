@@ -15,7 +15,7 @@ namespace TLDPsychedelics
     {
         public const string Guid = "tldpsychedelics.realism";
         public const string ModName = "TLD Psychedelics (LSD & Cannabis Realism)";
-        public const string Version = "4.0.0";
+        public const string Version = "4.0.1";
 
         internal static ManualLogSource Log;
         internal static bool RevampPresent;
